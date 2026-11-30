@@ -4,15 +4,15 @@ COMP 3962 Cloud Computing Platforms group project. A web app for running Secret 
 
 | Feature | Status | AWS services |
 |---|---|---|
-| **A: Groups & Wishlists** | ready for AWS | RDS (PostgreSQL), S3, SES |
-| **B: The Draw & Reminders** | ready for AWS | SES, EventBridge Scheduler |
-| **C: Anonymous Hints & Gift Reveal** | ready for AWS | S3, SES |
+| **A: Groups & Wishlists** | Deployed on AWS | RDS (PostgreSQL), S3, SES |
+| **B: The Draw & Reminders** | Deployed | SES, EventBridge Scheduler |
+| **C: Anonymous Hints & Gift Reveal** | Deployed | S3, SES |
 
 The whole app is hosted on EC2.
 
 ---
 
-## Getting it running
+## Getting it running locally
 
 Postgres is bundled so you don't need to install it separately. The app runs on `http://localhost:3000` and the database on `localhost:5433`.
 
@@ -112,7 +112,7 @@ Routes can leave a one-time message for the next page: `req.session.error = '...
 |---|---|---|
 | GET | `/groups/:id/draw` | who did you draw + their wishlist (organizer can draw from here too) |
 | POST | `/groups/:id/draw` | organizer only, 3+ people: shuffle, save pairs, email everyone their pick, schedule a reminder 3 days before |
-| POST | `/groups/:id/remind` | organizer only, after the draw: sends everyone the reminder right now (same email as the scheduled one, handy for demos) |
+| POST | `/groups/:id/remind` | organizer only, after the draw: sends everyone the reminder right now (same email as the scheduled one, good for demo) |
 
 **C: Anonymous Hints & Gift Reveal**
 | Method | Route | |
